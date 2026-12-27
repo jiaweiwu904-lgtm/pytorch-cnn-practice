@@ -1,6 +1,6 @@
 # PyTorch Deep Learning & Computer Vision Daily Practice
 
-系统性练手 **PyTorch 深度学习与计算机视觉全栈实战**的 30 天每日提交仓库（4 个递进阶段：经典 CNN 分类 → 现代训练工程与 ViT/ConvNeXt → 语义分割与目标检测 → 自监督/生成模型/工程部署）。每个子项目都包含从零编写的模型定义、RTX 5060 GPU 真实训练脚本、可视化图表与中文实验报告。
+系统性练手 **PyTorch 深度学习与计算机视觉全栈实战**的 **20 天紧凑每日提交仓库（2026-12-27 ~ 2027-01-15）**，涵盖 4 个递进阶段：经典 CNN 分类 → 现代训练工程与 ViT/ConvNeXt → 语义分割与目标检测 → 自监督/生成模型/工程部署。每个子项目都包含从零编写的模型定义、RTX 5060 GPU 真实训练脚本、可视化图表与中文实验报告。
 
 ## 实验基准总览（持续更新）
 
@@ -14,19 +14,19 @@
 
 > 实验硬件：NVIDIA GeForce RTX 5060 Laptop GPU (8 GB) · PyTorch `2.14.1+cu130`
 
-## 四阶段 30 天进阶路线
+## 四阶段 20 天进阶路线（12/27 ~ 01/15）
 
 完整每日任务与 GitHub 参考仓库清单见 [ROADMAP.md](ROADMAP.md)：
 
-1. **Stage 1（Day 1 ~ Day 12）— 经典神经网络与 CNN 分类基石**
-   - [x] Day 1 (2026-12-27)：`01_mlp_mnist` (98.58%) & `02_lenet5_mnist` (MNIST 99.16% / Fashion-MNIST 90.79%)
-   - [ ] Day 2 ~ Day 12：SimpleCNN 消融 → AlexNet → VGG-11 → GoogLeNet → ResNet-18 → DenseNet → MobileNetV2 → SE-Attention → Grad-CAM 可视化 → 迁移学习
-2. **Stage 2（Day 13 ~ Day 18）— 现代训练工程与 ViT / ConvNeXt 架构跃迁**
-   - [ ] AMP + Mixup/CutMix/Label Smoothing → ConvNeXt-Micro → Vision Transformer (ViT) 从零实现 → Hybrid CNN-ViT → CIFAR-100 细粒度分类 → 知识蒸馏
-3. **Stage 3（Day 19 ~ Day 24）— 跳出分类：语义分割与目标检测**
-   - [ ] U-Net 宠物语义分割 (Oxford-IIIT Pet) → Dice/CE 损失消融 → FCN vs U-Net → IoU/NMS/mAP 底层实现 → Multi-MNIST 轻量检测器 → Faster R-CNN 迁移微调
-4. **Stage 4（Day 25 ~ Day 30）— 自监督学习、生成模型与工程部署**
-   - [ ] 去噪自编码器 (DAE) → 变分自编码器 (VAE) → 轻量扩散模型 (Mini-DDPM) → SimCLR 对比学习 → 剪枝/量化/TorchScript 导出 → 30 天全景技术白皮书
+1. **Stage 1（Day 1 ~ Day 8 · 12/27 ~ 01/03）— 经典神经网络与 CNN 分类基石**
+   - [x] Day 1 (12/27)：`01_mlp_mnist` (98.58%) & `02_lenet5_mnist` (MNIST 99.16% / Fashion-MNIST 90.79%)
+   - [ ] Day 2 ~ Day 8：Modern CNN 消融 → AlexNet vs VGG-11 → GoogLeNet → ResNet-18 + SE-Net → DenseNet vs MobileNetV2 → Grad-CAM & 混淆矩阵 → 迁移学习与 Stage 1 汇总
+2. **Stage 2（Day 9 ~ Day 12 · 01/04 ~ 01/07）— 现代训练工程与 ViT / ConvNeXt 架构跃迁**
+   - [ ] AMP + Mixup/CutMix/Label Smoothing → ConvNeXt-Micro → ViT vs Hybrid CNN-ViT → CIFAR-100 细粒度与知识蒸馏
+3. **Stage 3（Day 13 ~ Day 16 · 01/08 ~ 01/11）— 跳出分类：语义分割与目标检测**
+   - [ ] U-Net 宠物语义分割 (Oxford-IIIT Pet) → FCN vs U-Net 与 Dice/CE 损失消融 → IoU/NMS/mAP + Multi-MNIST 检测器 → Faster R-CNN 微调
+4. **Stage 4（Day 17 ~ Day 20 · 01/12 ~ 01/15）— 自监督学习、生成模型与工程部署收官**
+   - [ ] DAE vs VAE → 轻量扩散模型 (Mini-DDPM) → SimCLR 对比学习 + 剪枝/量化/TorchScript 导出 → 20 天全景技术白皮书
 
 ## 目录结构
 
@@ -40,7 +40,7 @@ pytorch-cnn-practice/
 ├── 02_lenet5_mnist/              # Day 1: 经典 LeNet-5 (MNIST & Fashion-MNIST)
 ├── assets/
 │   └── benchmark_overview.png    # 横向对比总览图
-├── ROADMAP.md                    # 4 阶段 30 天每日进阶任务清单
+├── ROADMAP.md                    # 4 阶段 20 天每日进阶任务清单（12/27 ~ 01/15）
 └── requirements.txt
 ```
 
