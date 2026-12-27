@@ -1,0 +1,99 @@
+{
+  "project": "01_mlp_mnist",
+  "model": "MNISTMLP (784-512-256-10 + BN + Dropout)",
+  "dataset": "MNIST",
+  "timestamp": "2026-12-27T12:03:48",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU (CUDA 13.0)",
+  "torch_version": "2.14.1+cu130",
+  "hyperparameters": {
+    "epochs": 12,
+    "batch_size": 128,
+    "lr": 0.001,
+    "dropout": 0.2,
+    "optimizer": "Adam (weight_decay=1e-4)",
+    "scheduler": "CosineAnnealingLR",
+    "seed": 42
+  },
+  "parameters": {
+    "total": 537354,
+    "trainable": 537354
+  },
+  "best_test_acc": 98.58,
+  "best_epoch": 11,
+  "final_train_acc": 99.75,
+  "final_test_acc": 98.56,
+  "training_time_sec": 167.52,
+  "inference_latency_ms": 0.3457,
+  "history": {
+    "train_loss": [
+      0.2213,
+      0.097,
+      0.0723,
+      0.0578,
+      0.0448,
+      0.0361,
+      0.0285,
+      0.0223,
+      0.0165,
+      0.0132,
+      0.011,
+      0.0097
+    ],
+    "train_acc": [
+      93.61,
+      96.98,
+      97.73,
+      98.19,
+      98.61,
+      98.85,
+      99.11,
+      99.34,
+      99.56,
+      99.61,
+      99.72,
+      99.75
+    ],
+    "test_loss": [
+      0.0956,
+      0.07,
+      0.0618,
+      0.0586,
+      0.0565,
+      0.0546,
+      0.053,
+      0.0465,
+      0.0449,
+      0.0456,
+      0.0438,
+      0.0436
+    ],
+    "test_acc": [
+      97.1,
+      97.76,
+      97.97,
+      98.08,
+      98.17,
+      98.16,
+      98.19,
+      98.47,
+      98.54,
+      98.53,
+      98.58,
+      98.56
+    ],
+    "lr": [
+      0.001,
+      0.000983,
+      0.000933,
+      0.000854,
+      0.00075,
+      0.000629,
+      0.0005,
+      0.000371,
+      0.00025,
+      0.000146,
+      6.7e-05,
+      1.7e-05
+    ]
+  }
+}
