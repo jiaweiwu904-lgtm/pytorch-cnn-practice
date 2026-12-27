@@ -1,0 +1,99 @@
+{
+  "project": "02_lenet5_mnist",
+  "model": "LeNet-5 (ReLU+MaxPool)",
+  "dataset": "MNIST",
+  "timestamp": "2026-12-27T12:06:57",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU (CUDA 13.0)",
+  "torch_version": "2.14.1+cu130",
+  "hyperparameters": {
+    "epochs": 12,
+    "batch_size": 128,
+    "lr": 0.001,
+    "variant": "ReLU+MaxPool",
+    "optimizer": "Adam (weight_decay=1e-4)",
+    "scheduler": "CosineAnnealingLR",
+    "seed": 42
+  },
+  "parameters": {
+    "total": 61706,
+    "trainable": 61706
+  },
+  "best_test_acc": 99.16,
+  "best_epoch": 10,
+  "final_train_acc": 99.87,
+  "final_test_acc": 99.14,
+  "training_time_sec": 182.31,
+  "inference_latency_ms": 0.7022,
+  "history": {
+    "train_loss": [
+      0.3022,
+      0.0773,
+      0.0538,
+      0.0415,
+      0.0348,
+      0.0273,
+      0.0205,
+      0.0156,
+      0.0116,
+      0.009,
+      0.0073,
+      0.0064
+    ],
+    "train_acc": [
+      91.04,
+      97.59,
+      98.34,
+      98.68,
+      98.89,
+      99.14,
+      99.39,
+      99.51,
+      99.68,
+      99.76,
+      99.83,
+      99.87
+    ],
+    "test_loss": [
+      0.0974,
+      0.0495,
+      0.0397,
+      0.0412,
+      0.0329,
+      0.0315,
+      0.032,
+      0.0298,
+      0.0281,
+      0.0244,
+      0.0247,
+      0.0249
+    ],
+    "test_acc": [
+      96.91,
+      98.41,
+      98.68,
+      98.66,
+      98.92,
+      98.99,
+      99.04,
+      98.95,
+      99.02,
+      99.16,
+      99.16,
+      99.14
+    ],
+    "lr": [
+      0.001,
+      0.000983,
+      0.000933,
+      0.000854,
+      0.00075,
+      0.000629,
+      0.0005,
+      0.000371,
+      0.00025,
+      0.000146,
+      6.7e-05,
+      1.7e-05
+    ]
+  }
+}
