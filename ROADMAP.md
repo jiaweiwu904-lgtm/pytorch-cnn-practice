@@ -12,7 +12,7 @@
 - [WZMIAOMIAO/deep-learning-for-image-processing](https://github.com/WZMIAOMIAO/deep-learning-for-image-processing) — 经典 CV 骨干网络与检测/分割 PyTorch 逐行复现
 - [kuangliu/pytorch-cifar](https://github.com/kuangliu/pytorch-cifar) — CIFAR-10 经典视觉模型高精度基准集合
 
-### Stage 2：现代训练工程与 ViT / ConvNeXt 架构跃迁
+### Stage 2：现代训练技巧与 ViT / ConvNeXt
 - [lucidrains/vit-pytorch](https://github.com/lucidrains/vit-pytorch) — 最简洁清晰的 Vision Transformer 及变体 PyTorch 实现
 - [facebookresearch/ConvNeXt](https://github.com/facebookresearch/ConvNeXt) — Meta 官方 ConvNeXt（现代化纯卷积网络）
 - [huggingface/pytorch-image-models](https://github.com/huggingface/pytorch-image-models) (`timm`) — 工业界标准图像模型库与现代训练配方
@@ -33,7 +33,7 @@
 ## Stage 1：经典神经网络与 CNN 分类基石（Day 1 ~ Day 8 · 12/27 ~ 01/03）
 
 - [x] **Day 1 (2026-12-27) — `01_mlp_mnist` & `02_lenet5_mnist`**：实现 3 层 MLP (MNIST: 98.58%, 537K params) 与经典 LeNet-5 CNN (MNIST: 99.16%, Fashion-MNIST: 90.79%, 61.7K params)，对比全连接网络与卷积网络的参数量及准确率差异。
-- [ ] **Day 2 (2026-12-28) — `03_modern_cnn_ablation_fmnist`**：在 Fashion-MNIST 上搭建带 BatchNorm + Dropout + 数据增强的现代卷积网络，并与无 BN/增强的基线做同条件消融对比。
+- [x] **Day 2 (2026-12-28) — `03_modern_cnn_ablation_fmnist`**：在 Fashion-MNIST 上用同一套 3×3 卷积骨架做 Baseline vs ModernCNN (BN + Dropout + WD + Aug) 对照实验。Baseline 最佳 **92.89%**（Train 100.00%，test loss 反弹到 0.5467，gap 7.11%）；ModernCNN 最佳 **93.69%**（test loss 持续降到 0.1805，gap 压到 0.63%）。
 - [ ] **Day 3 (2026-12-29) — `04_alexnet_vs_vgg11_cifar10`**：适配 CIFAR-10 实现 AlexNet 与 VGG-11 (BN) 同台对比，定量验证 3×3 小卷积核堆叠相比大卷积核的精度与收敛优势。
 - [ ] **Day 4 (2026-12-30) — `05_googlenet_cifar10`**：从零实现 Inception 多尺度并行卷积模块与 1×1 降维思想（GoogLeNet on CIFAR-10）。
 - [ ] **Day 5 (2026-12-31) — `06_resnet18_senet_cifar10`**：从零实现 ResNet-18（Residual BasicBlock + Skip Connection），并加入 SE (Squeeze-and-Excitation) 通道注意力模块做消融对比（冲刺 CIFAR-10 高精度）。
@@ -43,7 +43,7 @@
 
 ---
 
-## Stage 2：现代训练工程与 ViT / ConvNeXt 架构跃迁（Day 9 ~ Day 12 · 01/04 ~ 01/07）
+## Stage 2：现代训练技巧与 ViT / ConvNeXt（Day 9 ~ Day 12 · 01/04 ~ 01/07）
 
 - [ ] **Day 9 (2027-01-04) — `10_modern_training_tricks_cifar10`**：在 ResNet-18 上做现代训练配方消融实验（`torch.amp` 自动混合精度 + Label Smoothing + Mixup / CutMix），对比训练速度、显存与测试精度。
 - [ ] **Day 10 (2027-01-05) — `11_convnext_micro_cifar10`**：参考 `facebookresearch/ConvNeXt` 从零实现适配 32×32 的 ConvNeXt-Micro（7×7 Depthwise Conv + LayerNorm + GELU + Inverted Bottleneck），对比经典 ResNet-18。
@@ -66,4 +66,4 @@
 - [ ] **Day 17 (2027-01-12) — `18_dae_vs_vae_mnist`**：实现卷积去噪自编码器（DAE）与变分自编码器（VAE，参考 `AntixK/PyTorch-VAE`），完成图像去噪、潜空间 t-SNE 可视化以及 VAE 全新数字生成与二维流形插值。
 - [ ] **Day 18 (2027-01-13) — `19_mini_ddpm_diffusion_mnist`**：参考 `lucidrains/denoising-diffusion-pytorch` 从零实现轻量 Time-Conditioned U-Net 扩散模型（DDPM 前向加噪 + 反向迭代采样），可视化从纯噪声逐步生成清晰图像的去噪轨迹。
 - [ ] **Day 19 (2027-01-14) — `20_simclr_and_model_export`**：参考 `sthalles/SimCLR` 实现无标签对比预训练与 Linear Probe 评测，并完成 ResNet-18 的非结构化剪枝、动态量化与 TorchScript 导出（对比体积、精度与吞吐量）。
-- [ ] **Day 20 (2027-01-15) — `21_capstone_20day_portfolio_report`**：20 天全 4 阶段成果总汇编，自动生成跨任务全景对比图表与可直接用于向导师汇报及简历展示的完整技术白皮书。
+- [ ] **Day 20 (2027-01-15) — `21_capstone_20day_portfolio_report`**：汇总 20 天 4 个阶段的实验结果，自动生成跨任务对比图和整理好的实验总结报告。

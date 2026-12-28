@@ -1,6 +1,6 @@
 # PyTorch Deep Learning & Computer Vision Daily Practice
 
-系统性练手 **PyTorch 深度学习与计算机视觉全栈实战**的 **20 天紧凑每日提交仓库（2026-12-27 ~ 2027-01-15）**，涵盖 4 个递进阶段：经典 CNN 分类 → 现代训练工程与 ViT/ConvNeXt → 语义分割与目标检测 → 自监督/生成模型/工程部署。每个子项目都包含从零编写的模型定义、RTX 5060 GPU 真实训练脚本、可视化图表与中文实验报告。
+日常练手 **PyTorch 深度学习与计算机视觉**的 **20 天每日提交仓库（2026-12-27 ~ 2027-01-15）**，分 4 个阶段推进：经典 CNN 分类 → 现代训练技巧与 ViT/ConvNeXt → 语义分割与目标检测 → 自监督/生成模型/导出部署。每个子项目都包含手写模型定义、RTX 5060 GPU 实跑脚本、结果图表和中文实验记录。
 
 ## 实验基准总览（持续更新）
 
@@ -11,6 +11,8 @@
 | [`01_mlp_mnist`](01_mlp_mnist/README.md) | MNISTMLP (784-512-256-10 + BN + Dropout) | MNIST | 537,354 | **98.58% Acc** | 167.5s | 0.346 ms |
 | [`02_lenet5_mnist`](02_lenet5_mnist/README.md) | LeNet-5 (ReLU+MaxPool) | MNIST | 61,706 | **99.16% Acc** | 182.3s | 0.702 ms |
 | [`02_lenet5_mnist`](02_lenet5_mnist/README.md) | LeNet-5 (ReLU+MaxPool) | Fashion-MNIST | 61,706 | **90.79% Acc** | 235.2s | 0.449 ms |
+| [`03_modern_cnn_ablation_fmnist`](03_modern_cnn_ablation_fmnist/README.md) | Baseline SimpleCNN | Fashion-MNIST | 436,586 | **92.89% Acc** | 501.8s | 1.368 ms |
+| [`03_modern_cnn_ablation_fmnist`](03_modern_cnn_ablation_fmnist/README.md) | ModernCNN (BN+Dropout+Aug) | Fashion-MNIST | 436,906 | **93.69% Acc** | 715.9s | 1.779 ms |
 
 > 实验硬件：NVIDIA GeForce RTX 5060 Laptop GPU (8 GB) · PyTorch `2.14.1+cu130`
 
@@ -20,13 +22,14 @@
 
 1. **Stage 1（Day 1 ~ Day 8 · 12/27 ~ 01/03）— 经典神经网络与 CNN 分类基石**
    - [x] Day 1 (12/27)：`01_mlp_mnist` (98.58%) & `02_lenet5_mnist` (MNIST 99.16% / Fashion-MNIST 90.79%)
-   - [ ] Day 2 ~ Day 8：Modern CNN 消融 → AlexNet vs VGG-11 → GoogLeNet → ResNet-18 + SE-Net → DenseNet vs MobileNetV2 → Grad-CAM & 混淆矩阵 → 迁移学习与 Stage 1 汇总
-2. **Stage 2（Day 9 ~ Day 12 · 01/04 ~ 01/07）— 现代训练工程与 ViT / ConvNeXt 架构跃迁**
+   - [x] Day 2 (12/28)：`03_modern_cnn_ablation_fmnist` (Baseline 92.89% → ModernCNN 93.69%，gap 7.11% → 0.63%)
+   - [ ] Day 3 ~ Day 8：AlexNet vs VGG-11 → GoogLeNet → ResNet-18 + SE-Net → DenseNet vs MobileNetV2 → Grad-CAM & 混淆矩阵 → 迁移学习与 Stage 1 汇总
+2. **Stage 2（Day 9 ~ Day 12 · 01/04 ~ 01/07）— 现代训练技巧与 ViT / ConvNeXt**
    - [ ] AMP + Mixup/CutMix/Label Smoothing → ConvNeXt-Micro → ViT vs Hybrid CNN-ViT → CIFAR-100 细粒度与知识蒸馏
 3. **Stage 3（Day 13 ~ Day 16 · 01/08 ~ 01/11）— 跳出分类：语义分割与目标检测**
    - [ ] U-Net 宠物语义分割 (Oxford-IIIT Pet) → FCN vs U-Net 与 Dice/CE 损失消融 → IoU/NMS/mAP + Multi-MNIST 检测器 → Faster R-CNN 微调
-4. **Stage 4（Day 17 ~ Day 20 · 01/12 ~ 01/15）— 自监督学习、生成模型与工程部署收官**
-   - [ ] DAE vs VAE → 轻量扩散模型 (Mini-DDPM) → SimCLR 对比学习 + 剪枝/量化/TorchScript 导出 → 20 天全景技术白皮书
+4. **Stage 4（Day 17 ~ Day 20 · 01/12 ~ 01/15）— 自监督学习、生成模型与导出部署**
+   - [ ] DAE vs VAE → 轻量扩散模型 (Mini-DDPM) → SimCLR 对比学习 + 剪枝/量化/TorchScript 导出 → 20 天汇总报告
 
 ## 目录结构
 
@@ -38,6 +41,7 @@ pytorch-cnn-practice/
 │   └── update_benchmark.py       # 自动汇总全部 metrics.json 并刷新对比图表
 ├── 01_mlp_mnist/                 # Day 1: 3 层 MLP (MNIST)
 ├── 02_lenet5_mnist/              # Day 1: 经典 LeNet-5 (MNIST & Fashion-MNIST)
+├── 03_modern_cnn_ablation_fmnist/ # Day 2: Baseline vs ModernCNN 消融 (Fashion-MNIST)
 ├── assets/
 │   └── benchmark_overview.png    # 横向对比总览图
 ├── ROADMAP.md                    # 4 阶段 20 天每日进阶任务清单（12/27 ~ 01/15）
@@ -56,6 +60,7 @@ pip install -r requirements.txt
 python 01_mlp_mnist/train.py --epochs 12
 python 02_lenet5_mnist/train.py --dataset mnist --epochs 12
 python 02_lenet5_mnist/train.py --dataset fashion_mnist --epochs 15
+python 03_modern_cnn_ablation_fmnist/train.py --epochs 20
 
 # 3. 刷新多模型对比表与总览图
 python scripts/update_benchmark.py
