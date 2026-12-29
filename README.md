@@ -13,6 +13,8 @@
 | [`02_lenet5_mnist`](02_lenet5_mnist/README.md) | LeNet-5 (ReLU+MaxPool) | Fashion-MNIST | 61,706 | **90.79% Acc** | 235.2s | 0.449 ms |
 | [`03_modern_cnn_ablation_fmnist`](03_modern_cnn_ablation_fmnist/README.md) | Baseline SimpleCNN | Fashion-MNIST | 436,586 | **92.89% Acc** | 501.8s | 1.368 ms |
 | [`03_modern_cnn_ablation_fmnist`](03_modern_cnn_ablation_fmnist/README.md) | ModernCNN (BN+Dropout+Aug) | Fashion-MNIST | 436,906 | **93.69% Acc** | 715.9s | 1.779 ms |
+| [`04_alexnet_vs_vgg11_cifar10`](04_alexnet_vs_vgg11_cifar10/README.md) | AlexNet (CIFAR) | CIFAR-10 | 7,176,522 | **84.64% Acc** | 842.9s | 1.503 ms |
+| [`04_alexnet_vs_vgg11_cifar10`](04_alexnet_vs_vgg11_cifar10/README.md) | VGG-11 (BN) | CIFAR-10 | 9,228,362 | **89.23% Acc** | 851.4s | 2.194 ms |
 
 > 实验硬件：NVIDIA GeForce RTX 5060 Laptop GPU (8 GB) · PyTorch `2.14.1+cu130`
 
@@ -23,7 +25,8 @@
 1. **Stage 1（Day 1 ~ Day 8 · 12/27 ~ 01/03）— 经典神经网络与 CNN 分类基石**
    - [x] Day 1 (12/27)：`01_mlp_mnist` (98.58%) & `02_lenet5_mnist` (MNIST 99.16% / Fashion-MNIST 90.79%)
    - [x] Day 2 (12/28)：`03_modern_cnn_ablation_fmnist` (Baseline 92.89% → ModernCNN 93.69%，gap 7.11% → 0.63%)
-   - [ ] Day 3 ~ Day 8：AlexNet vs VGG-11 → GoogLeNet → ResNet-18 + SE-Net → DenseNet vs MobileNetV2 → Grad-CAM & 混淆矩阵 → 迁移学习与 Stage 1 汇总
+   - [x] Day 3 (12/29)：`04_alexnet_vs_vgg11_cifar10` (AlexNet 84.64% → VGG-11 BN 89.23%，+4.59%)
+   - [ ] Day 4 ~ Day 8：GoogLeNet → ResNet-18 + SE-Net → DenseNet vs MobileNetV2 → Grad-CAM & 混淆矩阵 → 迁移学习与 Stage 1 汇总
 2. **Stage 2（Day 9 ~ Day 12 · 01/04 ~ 01/07）— 现代训练技巧与 ViT / ConvNeXt**
    - [ ] AMP + Mixup/CutMix/Label Smoothing → ConvNeXt-Micro → ViT vs Hybrid CNN-ViT → CIFAR-100 细粒度与知识蒸馏
 3. **Stage 3（Day 13 ~ Day 16 · 01/08 ~ 01/11）— 跳出分类：语义分割与目标检测**
@@ -42,6 +45,7 @@ pytorch-cnn-practice/
 ├── 01_mlp_mnist/                 # Day 1: 3 层 MLP (MNIST)
 ├── 02_lenet5_mnist/              # Day 1: 经典 LeNet-5 (MNIST & Fashion-MNIST)
 ├── 03_modern_cnn_ablation_fmnist/ # Day 2: Baseline vs ModernCNN 消融 (Fashion-MNIST)
+├── 04_alexnet_vs_vgg11_cifar10/  # Day 3: AlexNet vs VGG-11 (BN) 对比 (CIFAR-10)
 ├── assets/
 │   └── benchmark_overview.png    # 横向对比总览图
 ├── ROADMAP.md                    # 4 阶段 20 天每日进阶任务清单（12/27 ~ 01/15）
@@ -61,6 +65,7 @@ python 01_mlp_mnist/train.py --epochs 12
 python 02_lenet5_mnist/train.py --dataset mnist --epochs 12
 python 02_lenet5_mnist/train.py --dataset fashion_mnist --epochs 15
 python 03_modern_cnn_ablation_fmnist/train.py --epochs 20
+python 04_alexnet_vs_vgg11_cifar10/train.py --epochs 24
 
 # 3. 刷新多模型对比表与总览图
 python scripts/update_benchmark.py

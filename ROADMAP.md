@@ -34,7 +34,7 @@
 
 - [x] **Day 1 (2026-12-27) — `01_mlp_mnist` & `02_lenet5_mnist`**：实现 3 层 MLP (MNIST: 98.58%, 537K params) 与经典 LeNet-5 CNN (MNIST: 99.16%, Fashion-MNIST: 90.79%, 61.7K params)，对比全连接网络与卷积网络的参数量及准确率差异。
 - [x] **Day 2 (2026-12-28) — `03_modern_cnn_ablation_fmnist`**：在 Fashion-MNIST 上用同一套 3×3 卷积骨架做 Baseline vs ModernCNN (BN + Dropout + WD + Aug) 对照实验。Baseline 最佳 **92.89%**（Train 100.00%，test loss 反弹到 0.5467，gap 7.11%）；ModernCNN 最佳 **93.69%**（test loss 持续降到 0.1805，gap 压到 0.63%）。
-- [ ] **Day 3 (2026-12-29) — `04_alexnet_vs_vgg11_cifar10`**：适配 CIFAR-10 实现 AlexNet 与 VGG-11 (BN) 同台对比，定量验证 3×3 小卷积核堆叠相比大卷积核的精度与收敛优势。
+- [x] **Day 3 (2026-12-29) — `04_alexnet_vs_vgg11_cifar10`**：适配 CIFAR-10 实现 AlexNet 与 VGG-11 (BN) 同台对比（24 epochs, SGD+Cosine, AMP）。AlexNet 最佳 **84.64%**（7.18M 参数，65.8% 在 FC 头，1.503 ms）；VGG-11 (BN) 最佳 **89.23%**（9.23M 参数，99.9% 在卷积层，2.194 ms），高出 +4.59%。
 - [ ] **Day 4 (2026-12-30) — `05_googlenet_cifar10`**：从零实现 Inception 多尺度并行卷积模块与 1×1 降维思想（GoogLeNet on CIFAR-10）。
 - [ ] **Day 5 (2026-12-31) — `06_resnet18_senet_cifar10`**：从零实现 ResNet-18（Residual BasicBlock + Skip Connection），并加入 SE (Squeeze-and-Excitation) 通道注意力模块做消融对比（冲刺 CIFAR-10 高精度）。
 - [ ] **Day 6 (2027-01-01) — `07_densenet_vs_mobilenetv2_cifar10`**：实现轻量 DenseNet（特征复用）与 MobileNetV2（深度可分离卷积 + Inverted Residual）同台对比，衡量参数量、准确率与推理延迟权衡。
