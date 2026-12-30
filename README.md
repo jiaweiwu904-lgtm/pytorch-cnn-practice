@@ -15,6 +15,7 @@
 | [`03_modern_cnn_ablation_fmnist`](03_modern_cnn_ablation_fmnist/README.md) | ModernCNN (BN+Dropout+Aug) | Fashion-MNIST | 436,906 | **93.69% Acc** | 715.9s | 1.779 ms |
 | [`04_alexnet_vs_vgg11_cifar10`](04_alexnet_vs_vgg11_cifar10/README.md) | AlexNet (CIFAR) | CIFAR-10 | 7,176,522 | **84.64% Acc** | 842.9s | 1.503 ms |
 | [`04_alexnet_vs_vgg11_cifar10`](04_alexnet_vs_vgg11_cifar10/README.md) | VGG-11 (BN) | CIFAR-10 | 9,228,362 | **89.23% Acc** | 851.4s | 2.194 ms |
+| [`05_googlenet_cifar10`](05_googlenet_cifar10/README.md) | GoogLeNet (Inception v1 + BN) | CIFAR-10 | 5,871,914 | **93.41% Acc** | 2496.4s | 6.803 ms |
 
 > 实验硬件：NVIDIA GeForce RTX 5060 Laptop GPU (8 GB) · PyTorch `2.14.1+cu130`
 
@@ -26,7 +27,8 @@
    - [x] Day 1 (12/27)：`01_mlp_mnist` (98.58%) & `02_lenet5_mnist` (MNIST 99.16% / Fashion-MNIST 90.79%)
    - [x] Day 2 (12/28)：`03_modern_cnn_ablation_fmnist` (Baseline 92.89% → ModernCNN 93.69%，gap 7.11% → 0.63%)
    - [x] Day 3 (12/29)：`04_alexnet_vs_vgg11_cifar10` (AlexNet 84.64% → VGG-11 BN 89.23%，+4.59%)
-   - [ ] Day 4 ~ Day 8：GoogLeNet → ResNet-18 + SE-Net → DenseNet vs MobileNetV2 → Grad-CAM & 混淆矩阵 → 迁移学习与 Stage 1 汇总
+   - [x] Day 4 (12/30)：`05_googlenet_cifar10` (GoogLeNet 93.41%，5.87M 参数，比 VGG-11 少 36.4%，但延迟 6.803 ms)
+   - [ ] Day 5 ~ Day 8：ResNet-18 + SE-Net → DenseNet vs MobileNetV2 → Grad-CAM & 混淆矩阵 → 迁移学习与 Stage 1 汇总
 2. **Stage 2（Day 9 ~ Day 12 · 01/04 ~ 01/07）— 现代训练技巧与 ViT / ConvNeXt**
    - [ ] AMP + Mixup/CutMix/Label Smoothing → ConvNeXt-Micro → ViT vs Hybrid CNN-ViT → CIFAR-100 细粒度与知识蒸馏
 3. **Stage 3（Day 13 ~ Day 16 · 01/08 ~ 01/11）— 跳出分类：语义分割与目标检测**
@@ -46,6 +48,7 @@ pytorch-cnn-practice/
 ├── 02_lenet5_mnist/              # Day 1: 经典 LeNet-5 (MNIST & Fashion-MNIST)
 ├── 03_modern_cnn_ablation_fmnist/ # Day 2: Baseline vs ModernCNN 消融 (Fashion-MNIST)
 ├── 04_alexnet_vs_vgg11_cifar10/  # Day 3: AlexNet vs VGG-11 (BN) 对比 (CIFAR-10)
+├── 05_googlenet_cifar10/         # Day 4: GoogLeNet Inception (CIFAR-10)
 ├── assets/
 │   └── benchmark_overview.png    # 横向对比总览图
 ├── ROADMAP.md                    # 4 阶段 20 天每日进阶任务清单（12/27 ~ 01/15）
@@ -66,6 +69,7 @@ python 02_lenet5_mnist/train.py --dataset mnist --epochs 12
 python 02_lenet5_mnist/train.py --dataset fashion_mnist --epochs 15
 python 03_modern_cnn_ablation_fmnist/train.py --epochs 20
 python 04_alexnet_vs_vgg11_cifar10/train.py --epochs 24
+python 05_googlenet_cifar10/train.py --epochs 25
 
 # 3. 刷新多模型对比表与总览图
 python scripts/update_benchmark.py
