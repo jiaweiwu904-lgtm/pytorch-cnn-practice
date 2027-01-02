@@ -18,6 +18,8 @@
 | [`05_googlenet_cifar10`](05_googlenet_cifar10/README.md) | GoogLeNet (Inception v1 + BN) | CIFAR-10 | 5,871,914 | **93.41% Acc** | 2496.4s | 6.803 ms |
 | [`06_resnet18_senet_cifar10`](06_resnet18_senet_cifar10/README.md) | ResNet-18 | CIFAR-10 | 11,173,962 | **92.48% Acc** | 870.1s | 1.799 ms |
 | [`06_resnet18_senet_cifar10`](06_resnet18_senet_cifar10/README.md) | SE-ResNet-18 | CIFAR-10 | 11,262,026 | **93.06% Acc** | 941.3s | 3.401 ms |
+| [`07_densenet_vs_mobilenetv2_cifar10`](07_densenet_vs_mobilenetv2_cifar10/README.md) | DenseNet-CIFAR (k=12) | CIFAR-10 | 1,000,618 | **92.18% Acc** | 1605.7s | 16.023 ms |
+| [`07_densenet_vs_mobilenetv2_cifar10`](07_densenet_vs_mobilenetv2_cifar10/README.md) | MobileNetV2 (CIFAR) | CIFAR-10 | 2,236,682 | **91.46% Acc** | 1001.6s | 4.079 ms |
 
 > 实验硬件：NVIDIA GeForce RTX 5060 Laptop GPU (8 GB) · PyTorch `2.14.1+cu130`
 
@@ -31,7 +33,8 @@
    - [x] Day 3 (12/29)：`04_alexnet_vs_vgg11_cifar10` (AlexNet 84.64% → VGG-11 BN 89.23%，+4.59%)
    - [x] Day 4 (12/30)：`05_googlenet_cifar10` (GoogLeNet 93.41%，5.87M 参数，比 VGG-11 少 36.4%，但延迟 6.803 ms)
    - [x] Day 5 (01/01)：`06_resnet18_senet_cifar10` (ResNet-18 92.48% / 1.799 ms → SE-ResNet-18 93.06% / 3.401 ms，+0.58%)
-   - [ ] Day 6 ~ Day 8：DenseNet vs MobileNetV2 → Grad-CAM & 混淆矩阵 → 迁移学习与 Stage 1 汇总
+   - [x] Day 6 (01/02)：`07_densenet_vs_mobilenetv2_cifar10` (DenseNet 1.00M 92.18% / 16.023 ms vs MobileNetV2 2.24M 91.46% / 4.079 ms)
+   - [ ] Day 7 ~ Day 8：Grad-CAM & 混淆矩阵 → 迁移学习与 Stage 1 汇总
 2. **Stage 2（Day 9 ~ Day 12 · 01/04 ~ 01/07）— 现代训练技巧与 ViT / ConvNeXt**
    - [ ] AMP + Mixup/CutMix/Label Smoothing → ConvNeXt-Micro → ViT vs Hybrid CNN-ViT → CIFAR-100 细粒度与知识蒸馏
 3. **Stage 3（Day 13 ~ Day 16 · 01/08 ~ 01/11）— 跳出分类：语义分割与目标检测**
@@ -53,6 +56,7 @@ pytorch-cnn-practice/
 ├── 04_alexnet_vs_vgg11_cifar10/  # Day 3: AlexNet vs VGG-11 (BN) 对比 (CIFAR-10)
 ├── 05_googlenet_cifar10/         # Day 4: GoogLeNet Inception (CIFAR-10)
 ├── 06_resnet18_senet_cifar10/    # Day 5: ResNet-18 vs SE-ResNet-18 消融 (CIFAR-10)
+├── 07_densenet_vs_mobilenetv2_cifar10/ # Day 6: DenseNet vs MobileNetV2 轻量化对比 (CIFAR-10)
 ├── assets/
 │   └── benchmark_overview.png    # 横向对比总览图
 ├── ROADMAP.md                    # 4 阶段 20 天每日进阶任务清单（12/27 ~ 01/15）
@@ -75,6 +79,7 @@ python 03_modern_cnn_ablation_fmnist/train.py --epochs 20
 python 04_alexnet_vs_vgg11_cifar10/train.py --epochs 24
 python 05_googlenet_cifar10/train.py --epochs 25
 python 06_resnet18_senet_cifar10/train.py --epochs 25
+python 07_densenet_vs_mobilenetv2_cifar10/train.py --epochs 25
 
 # 3. 刷新多模型对比表与总览图
 python scripts/update_benchmark.py

@@ -37,7 +37,7 @@
 - [x] **Day 3 (2026-12-29) — `04_alexnet_vs_vgg11_cifar10`**：适配 CIFAR-10 实现 AlexNet 与 VGG-11 (BN) 同台对比（24 epochs, SGD+Cosine, AMP）。AlexNet 最佳 **84.64%**（7.18M 参数，65.8% 在 FC 头，1.503 ms）；VGG-11 (BN) 最佳 **89.23%**（9.23M 参数，99.9% 在卷积层，2.194 ms），高出 +4.59%。
 - [x] **Day 4 (2026-12-30) — `05_googlenet_cifar10`**：从零实现适配 CIFAR-10 的 GoogLeNet（9 个带 BN 的 Inception 块 + 3×3 stem，25 epochs, lr=0.05, SGD+Cosine, AMP）。最佳测试准确率 **93.41%**（Epoch 23，test loss 0.2339），5.87M 参数（比 VGG-11 BN 少 36.4%），但多分支开销使耗时达 2496.4s、单图延迟 6.803 ms。
 - [x] **Day 5 (2027-01-01) — `06_resnet18_senet_cifar10`**：从零实现适配 CIFAR-10 的 ResNet-18 与 SE-ResNet-18 消融对比（25 epochs, lr=0.1, SGD+Cosine, AMP）。ResNet-18 最佳 **92.48%**（Epoch 25，11.17M 参数，870.1s，1.799 ms）；SE-ResNet-18 最佳 **93.06%**（Epoch 24，11.26M 参数，+0.58%，941.3s，但 batch=1 延迟升至 3.401 ms）。
-- [ ] **Day 6 (2027-01-01) — `07_densenet_vs_mobilenetv2_cifar10`**：实现轻量 DenseNet（特征复用）与 MobileNetV2（深度可分离卷积 + Inverted Residual）同台对比，衡量参数量、准确率与推理延迟权衡。
+- [x] **Day 6 (2027-01-02) — `07_densenet_vs_mobilenetv2_cifar10`**：从零实现适配 CIFAR-10 的轻量 DenseNet (`k=12`) 与 MobileNetV2 同台对比（25 epochs, lr=0.05, SGD+Cosine, AMP）。DenseNet 仅 1.00M 参数达到 **92.18%**（Epoch 24，1605.7s），但层深与频繁 `cat` 导致 b=1 延迟 16.023 ms（b=64 为 18.183 ms）；MobileNetV2 2.24M 参数达到 **91.46%**（Epoch 25，1001.6s，b=1 4.079 ms / b=64 11.287 ms）。
 - [ ] **Day 7 (2027-01-02) — `08_gradcam_and_confusion_analysis`**：为训练好的 ResNet-18 实现 Grad-CAM 类激活热力图与混淆矩阵误分类分析，直观展示 CNN 关注区域。
 - [ ] **Day 8 (2027-01-03) — `09_transfer_learning_and_stage1_summary`**：使用 `torchvision` 预训练 ResNet-18 完成迁移学习（冻结特征层 vs 全量微调对比），并输出 Stage 1 全模型阶段对比汇总报告。
 
