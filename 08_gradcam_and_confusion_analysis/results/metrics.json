@@ -1,0 +1,61 @@
+{
+  "project": "08_gradcam_and_confusion_analysis",
+  "model": "ResNet-18 (Grad-CAM Analysis)",
+  "dataset": "CIFAR-10",
+  "timestamp": "2027-01-02T20:02:57",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU (CUDA 13.0)",
+  "torch_version": "2.14.1+cu130",
+  "checkpoint_source": "resnet18_best.pth",
+  "parameters": {
+    "total": 11173962,
+    "trainable": 11173962
+  },
+  "best_test_acc": 92.48,
+  "training_time_sec": 0.0,
+  "inference_latency_ms": 1.5964,
+  "per_class_acc": {
+    "airplane": 93.2,
+    "automobile": 97.1,
+    "bird": 89.8,
+    "cat": 82.7,
+    "deer": 93.0,
+    "dog": 89.2,
+    "frog": 94.4,
+    "horse": 95.0,
+    "ship": 95.3,
+    "truck": 95.1
+  },
+  "top_confused_pairs": [
+    {
+      "true": "cat",
+      "pred": "dog",
+      "count": 77,
+      "rate_pct": 7.7
+    },
+    {
+      "true": "dog",
+      "pred": "cat",
+      "count": 68,
+      "rate_pct": 6.8
+    },
+    {
+      "true": "truck",
+      "pred": "automobile",
+      "count": 31,
+      "rate_pct": 3.1
+    },
+    {
+      "true": "cat",
+      "pred": "deer",
+      "count": 26,
+      "rate_pct": 2.6
+    },
+    {
+      "true": "bird",
+      "pred": "deer",
+      "count": 23,
+      "rate_pct": 2.3
+    }
+  ],
+  "history": {}
+}
